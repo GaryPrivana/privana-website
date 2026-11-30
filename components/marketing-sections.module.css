@@ -1,0 +1,88 @@
+.marketing {
+  --ink: #201d24;
+  --muted: #5d5960;
+  --purple: #583bba;
+  --line: #dedce1;
+  --gutter: max(5vw, calc((100vw - 82rem) / 2));
+  --space: clamp(4rem, 8vw, 8rem);
+  color: var(--ink);
+  background: white;
+}
+.marketing :focus-visible { outline: 3px solid #9174e2; outline-offset: 4px }
+.marketing section[id] { scroll-margin-top: 7rem }
+.assistSection { padding-block: var(--space) }
+.assistHistory { max-height: 8rem; overflow-y: auto; padding: .5rem 1.5rem; font-size: .875rem }
+.assistHistory ol { list-style: decimal inside }
+.filmDialog::backdrop { background: #26222cc7; backdrop-filter: blur(7px) }
+:global(html):has(.filmDialog[open]) { overflow: hidden }
+.icon { width: 1.15rem; height: 1.15rem; flex: none; stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round }
+.shell { width: min(90%, 82rem); margin-inline: auto }
+.button, .round { display: inline-flex; align-items: center; justify-content: center; border: 1px solid transparent; font-weight: 700; cursor: pointer; transition: color .2s, background .2s, border-color .2s, transform .2s }
+.button { gap: .65rem; min-height: 3rem; padding: .7rem 1.7rem; border-radius: 10rem; font-size: 1rem; line-height: 1.3 }
+.round { width: 2.85rem; height: 2.85rem; padding: 0; border-radius: 50%; background: transparent; border-color: var(--line) }
+.round:hover:enabled { background: #f1eef5 }
+.button:hover { transform: translateY(-1px) }
+.button:active, .round:active { transform: translateY(0) }
+.marketing h2 { font-size: clamp(2.8rem, 5.6vw, 6.1rem); line-height: 1.02; letter-spacing: -.062em; font-weight: 720 }
+.watch { color: white; background: var(--ink) }
+.watch:hover { background: #493866 }
+.assistFeature { display: grid; grid-template-columns: minmax(0, .77fr) minmax(0, 1.48fr); align-items: center; gap: clamp(2rem, 4vw, 4.5rem) }
+.assistCopy { padding-block: 1rem }
+.assistCopy h2 span { display: block; color: var(--purple) }
+.assistCopy > p, .storyCopy .filmSummary { max-width: 35ch; color: var(--muted); font-size: clamp(1.05rem, 1.45vw, 1.37rem); line-height: 1.55; margin-top: 1.15rem }
+.departments { padding-block: var(--space); background: #f5f5f2; overflow: hidden }
+.departmentsHead { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; margin-bottom: clamp(1.6rem, 3.6vw, 3.4rem) }
+.railControls { display: flex; gap: .55rem }
+.railControls .round { background: #fff; border-color: #d8d7d4 }
+.railControls .round:hover:enabled { color: white; background: var(--ink); border-color: var(--ink) }
+.railControls .round:disabled { opacity: .38 }
+.previous .icon { transform: rotate(180deg) }
+.departmentRail { display: flex; align-items: stretch; gap: clamp(1rem, 2.1vw, 2rem); overflow-x: auto; padding: 0 var(--gutter) .5rem; list-style: none; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); scrollbar-width: none; overscroll-behavior-inline: contain }
+.departmentRail::-webkit-scrollbar { display: none }
+.department { flex: 0 0 min(39vw, 37rem); scroll-snap-align: start; min-width: 0 }
+.department figure { overflow: hidden; border-radius: .45rem }
+.department img { width: 100%; height: auto; aspect-ratio: 1.58; object-fit: cover; transition: transform .65s ease }
+.department:hover img { transform: scale(1.025) }
+.department h3 { margin-top: 1.1rem; font-size: clamp(1.5rem, 2.5vw, 2.55rem); line-height: 1.1; font-weight: 700; letter-spacing: -.045em }
+.department p { color: var(--muted); max-width: 39ch; margin-top: .65rem; font-size: 1rem; line-height: 1.55 }
+
+.serviceStory { display: grid; grid-template-columns: 1.05fr .95fr; gap: clamp(2rem, 6.3vw, 7rem); align-items: center; padding-block: var(--space) }
+.storyImage { overflow: hidden; border-radius: .5rem }
+.storyImage img { width: 100%; height: auto; aspect-ratio: 1.27; object-fit: cover }
+.filmPicker { display: inline-flex; max-width: 100%; gap: .15rem; padding: .19rem; margin-bottom: clamp(1rem,2vw,1.55rem); border: 1px solid var(--line); border-radius: 2rem; background: #faf9fb }
+.filmPicker button { border: 0; border-radius: 2rem; padding: .55rem clamp(.72rem,1.28vw,1.25rem); background: transparent; color: var(--muted); font-size: .9rem; font-weight: 700; line-height: 1.25 }
+.filmPicker button:hover { color: var(--ink); background: #eeebf2 }
+.filmPicker button[aria-selected=true] { color: white; background: var(--ink) }
+.storyCopy h2 { font-size: clamp(2.7rem, 4.8vw, 5.5rem) }
+.storyCopy .button { margin-top: 1.6rem }
+dialog.filmDialog { margin: auto; width: min(90vw, 78rem, 166svh); max-height: none; max-width: calc(100vw - 1rem); border: 0; border-radius: .55rem; background: transparent; overflow: visible }
+.filmDialog video { object-fit: contain; width: 100%; height: auto; aspect-ratio: 1768 / 820; background: #161319; border-radius: inherit }
+.filmTools { position: absolute; right: 0; bottom: calc(100% + .55rem); display: flex; align-items: center; gap: .35rem }
+.filmTools .round { width: 2.75rem; height: 2.75rem; background: white; color: var(--ink); border-color: transparent }
+.filmTools .round:hover { background: #eee9f9 }
+.filmTools .closeFilm { margin-left: .45rem }
+.previous .icon { transform: rotate(180deg) }
+@media (max-width: 880px) {
+  .assistFeature { grid-template-columns: minmax(0, 1fr); gap: 2rem }
+  .assistCopy h2 span { display: inline }
+  .assistCopy { padding-block: 0 }
+}
+@media (max-width: 800px) {
+  .department { flex-basis: 54vw }
+  .serviceStory { gap: 2.35rem }
+}
+@media (max-width: 680px) {
+  .marketing { --gutter: 1.25rem; --space: 4rem }
+  .shell { width: calc(100% - 2.5rem) }
+  .assistFeature, .serviceStory { grid-template-columns: minmax(0, 1fr); gap: 1.55rem }
+  .departmentsHead { align-items: center }
+  .departmentsHead h2 { font-size: clamp(2.2rem, 7.5vw, 3.25rem) }
+  .railControls { gap: .28rem }
+  .railControls .round { width: 2.5rem; height: 2.5rem }
+  .department { flex-basis: 78vw }
+  .department img { aspect-ratio: 1.5 }
+  .serviceStory .storyImage img { aspect-ratio: 1.7 }
+}
+@media (prefers-reduced-motion: reduce) {
+  .department img, .button, .round { transition: none }
+}

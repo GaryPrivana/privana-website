@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react';
 import { MenuIcon } from './icons';
 import { PrivanaLogo } from './privana-logo';
 import { navItems } from './site-data';
+import mobile from './homepage-mobile.module.css';
 
 type HomepageHeaderProps = {
   demoLink: string;
@@ -110,7 +111,7 @@ export function HomepageHeader({
           <div className="flex items-center justify-between gap-4 md:gap-6">
             <Link
               href="#top"
-              className="relative block h-9 w-[240px] shrink-0 sm:h-10 sm:w-[270px] lg:h-11 lg:w-[320px]"
+              className={`relative block h-9 w-[240px] shrink-0 sm:h-10 sm:w-[270px] lg:h-11 lg:w-[320px] ${mobile.headerLogo}`}
               aria-label="Privana"
             >
               <div
@@ -160,15 +161,15 @@ export function HomepageHeader({
               </Link>
             </div>
 
-            <details className="group relative md:hidden">
+            <details className="group relative shrink-0 md:hidden">
               <summary
-                className={`flex cursor-pointer list-none items-center gap-2 rounded-full px-3 py-2 text-sm transition focus-visible:outline-none focus-visible:ring-2 ${menuSummaryClass}`}
+                className={`flex cursor-pointer list-none items-center gap-2 rounded-full px-3 py-2 text-sm transition focus-visible:outline-none focus-visible:ring-2 ${mobile.menuToggle} ${menuSummaryClass}`}
               >
                 <MenuIcon className="h-4 w-4" />
                 Menu
               </summary>
               <div
-                className={`absolute right-0 mt-3 w-64 overflow-hidden rounded-2xl border p-3 ${mobilePanelClass}`}
+                className={`absolute right-0 mt-3 w-64 overflow-hidden rounded-2xl border p-3 ${mobile.menuPanel} ${mobilePanelClass}`}
               >
                 <ul className="space-y-1">
                   {navItems.map((item) => (

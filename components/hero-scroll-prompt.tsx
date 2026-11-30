@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 type HeroScrollPromptProps = {
   targetId: string;
@@ -9,19 +9,30 @@ type HeroScrollPromptProps = {
 
 export function HeroScrollPrompt({ targetId, className }: HeroScrollPromptProps) {
   const [visible, setVisible] = useState(true);
+  const prompt = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const onScroll = () => {
-      setVisible(window.scrollY < 80);
+      const button = prompt.current;
+      // A short viewport or enlarged text can put the in-flow cue below the fold.
+      const travelToCue = button && getComputedStyle(button).position === 'relative'
+        ? Math.max(0, button.getBoundingClientRect().bottom + window.scrollY - window.innerHeight + 16)
+        : 0;
+      setVisible(window.scrollY < 80 + travelToCue);
     };
 
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    window.addEventListener('resize', onScroll);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
   }, []);
 
   return (
     <button
+      ref={prompt}
       type="button"
       onClick={() => document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth' })}
       aria-label="Scroll to next section"

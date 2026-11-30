@@ -12,6 +12,8 @@ import {
   type ScenarioId,
 } from "./privana-assist-demo-data";
 
+import styles from "./marketing-sections.module.css";
+
 const ASSIST_SCROLL_PAUSE_MS = 400;
 const DESKTOP_SCROLL_PAUSE_QUERY = "(min-width: 901px) and (pointer: fine)";
 let assistScrollPauseUsedThisVisit = false;
@@ -106,6 +108,8 @@ function useAssistScrollPause({
 
 export function PrivanaAssistInteractiveDemo() {
   const reducedMotion = usePrefersReducedMotion();
+  const [history, setHistory] = useState<AssistScenario[]>([]);
+  const [showHistory, setShowHistory] = useState(false);
   const [phase, setPhase] = useState<DemoPhase>("idle");
   const [activeScenarioId, setActiveScenarioId] = useState<ScenarioId | null>(null);
   const [composerText, setComposerText] = useState("");
@@ -142,6 +146,7 @@ export function PrivanaAssistInteractiveDemo() {
     (scenario: AssistScenario, sequence: number) => {
       if (sequence !== sequenceRef.current) return;
       setSubmittedUserMessage(scenario.question);
+      setHistory((previous) => [...previous, scenario]);
       setComposerText("");
       setPhase("submitted");
       queueTimeout(() => {
@@ -196,30 +201,31 @@ export function PrivanaAssistInteractiveDemo() {
   return (
     <section
       id="privana-assist-demo"
-      className="privana-assist-demo-section"
+      className={styles.assistSection}
       aria-labelledby="privana-assist-demo-heading"
       onPointerDown={() => { hasInteractedRef.current = true; }}
       onKeyDown={() => { hasInteractedRef.current = true; }}
     >
-      <div className="privana-assist-demo-intro container-shell">
-        <div className="privana-assist-demo-heading">
-          <p>TRY PRIVANA ASSIST</p>
-          <h2 id="privana-assist-demo-heading">Ask your club anything.</h2>
-          <span>See how Privana Assist turns live club information into clear answers, useful insight and ready-to-review action.</span>
+      <div className={`${styles.shell} ${styles.assistFeature}`}>
+        <div className={styles.assistCopy}>
+          <h2 id="privana-assist-demo-heading">Privana <span>Assist.</span></h2>
+          <p>Ask about the club day, spot a change in member visits or draft a message for your team to review.</p>
         </div>
-      </div>
-
-      <div className="privana-assist-demo-experience container-shell">
         <div ref={experienceRef} className="assist-demo-experience-inner">
           <div className="assist-product-window">
             <div className="assist-window-header">
               <div className="assist-topbar">
                 <div className="assist-title-lockup"><AssistMark /><strong>Privana Assist</strong></div>
-                <button type="button" className="assist-history-button" aria-label="Show Privana Assist history" onClick={() => {}}>Show History</button>
+                <button type="button" className="assist-history-button" aria-expanded={showHistory} aria-controls="assist-history" onClick={() => setShowHistory(!showHistory)}>{showHistory ? "Hide History" : "Show History"}</button>
+              </div>
+              <div id="assist-history" className={styles.assistHistory} hidden={!showHistory}>
+                {history.length ? (
+                  <ol>{history.map((scenario, index) => <li key={index}>{scenario.question}</li>)}</ol>
+                ) : <p>Your selected questions will appear here.</p>}
               </div>
             </div>
             <div className="assist-tabs" aria-hidden="true"><span className="is-active">Assist</span><span>Explore</span></div>
-            <div ref={conversationRef} className="assist-conversation" aria-live="polite">
+            <div ref={conversationRef} className="assist-conversation" role="region" aria-label="Demo conversation" aria-live="polite" tabIndex={0}>
               {!submittedUserMessage && phase === "idle" && <EmptyState />}
               {submittedUserMessage && <UserBubble text={submittedUserMessage} />}
               {(phase === "waiting-for-assist" || phase === "complete") && activeScenario && (

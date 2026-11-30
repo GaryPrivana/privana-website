@@ -1,8 +1,6 @@
 export const navItems = [
-  { label: 'Platform', href: '#connected-platform' },
-  { label: 'Solutions', href: '#solutions' },
-  { label: 'About', href: '#about' },
-  { label: 'Contact', href: '#contact' }
+  { label: 'Privana Assist', href: '#privana-assist-demo' },
+  { label: 'Solutions', href: '#solutions' }
 ];
 
 export const clubSegments = [
