@@ -10,6 +10,7 @@ import { PrivanaAssistInteractiveDemo } from "./privana-assist-interactive-demo"
 
 import { ClubDepartments, ClubFilms } from "./marketing-sections";
 import styles from "./marketing-sections.module.css";
+import mobile from "./homepage-mobile.module.css";
 
 const marketingFont = localFont({ src: "./marketing-manrope.woff2", weight: "400 800", display: "swap" });
 const demoLink = "#demo";
@@ -33,7 +34,7 @@ export function Homepage() {
       <main id="top" className="bg-[#f5f3f8]">
         <section
           id="hero"
-          className={`relative isolate flex min-h-screen overflow-hidden bg-[#020304] px-6 pb-16 pt-36 text-white sm:pb-20 sm:pt-44 ${heroFont.className}`}
+          className={`relative isolate flex min-h-screen overflow-hidden bg-[#020304] px-6 pb-16 pt-36 text-white sm:pb-20 sm:pt-44 ${heroFont.className} ${mobile.hero}`}
         >
           <video
             className="absolute inset-0 h-full w-full object-cover"
@@ -47,9 +48,9 @@ export function Homepage() {
           <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_12%,rgba(101,215,206,0.16),transparent_42%),radial-gradient(circle_at_85%_22%,rgba(142,106,198,0.14),transparent_38%),linear-gradient(180deg,rgba(0,0,0,0.2)_0%,rgba(0,0,0,0.68)_100%)]" />
           <div className="pointer-events-none absolute inset-x-0 bottom-[-18rem] h-[28rem] bg-[radial-gradient(ellipse_at_center,rgba(101,215,206,0.08),transparent_65%)]" />
 
-          <div className="container-shell relative z-10 flex flex-1 items-center">
+          <div className={`container-shell relative z-10 flex flex-1 items-center ${mobile.heroShell}`}>
             <div className="mx-auto w-full max-w-6xl text-center">
-              <div className="mx-auto h-[clamp(15rem,34vw,24rem)] w-full max-w-[1800px]">
+              <div className={`mx-auto h-[clamp(15rem,34vw,24rem)] w-full max-w-[1800px] ${mobile.heroLogo}`}>
                 <PrivanaLogo
                   variant="white"
                   priority
@@ -57,10 +58,10 @@ export function Homepage() {
                   scale={2.45}
                 />
               </div>
-              <p className="hero-editorial-line mx-auto mt-11 max-w-4xl text-balance text-lg font-normal leading-[1.24] tracking-[-0.008em] text-white/84 sm:text-[1.65rem] lg:max-w-none lg:text-[2.08rem] lg:whitespace-nowrap">
+              <p className={`hero-editorial-line mx-auto mt-11 max-w-4xl text-balance text-lg font-normal leading-[1.24] tracking-[-0.008em] text-white/84 sm:text-[1.65rem] lg:max-w-none lg:text-[2.08rem] lg:whitespace-nowrap ${mobile.headline}`}>
                 Built for the World’s Most <span className="signature-emphasis">Exceptional</span> Clubs
               </p>
-              <div className="mt-16">
+              <div className={`mt-16 ${mobile.heroAction}`}>
                 <Link href={demoLink} className={sharedDemoCtaClass}>
                   BOOK A DEMO
                 </Link>
@@ -70,7 +71,7 @@ export function Homepage() {
 
           <HeroScrollPrompt
             targetId="hero-showcase"
-            className={heroFont.className}
+            className={`${heroFont.className} ${mobile.explore}`}
           />
         </section>
 
