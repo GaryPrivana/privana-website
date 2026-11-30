@@ -22,175 +22,6 @@ const homepageIntro = readFileSync(
   new URL("../components/homepage-intro-reveal.tsx", import.meta.url),
   "utf8",
 );
-const editorialImageBreak = readFileSync(
-  new URL("../components/editorial-image-break.tsx", import.meta.url),
-  "utf8",
-);
-const marketingAssets = readFileSync(
-  new URL("../components/marketing-assets.ts", import.meta.url),
-  "utf8",
-);
-
-const imageUrls = [
-  "https://privana-website-images.s3.amazonaws.com/GRID_Sporting+and+Lifestyle+Clubs.png",
-  "https://privana-website-images.s3.amazonaws.com/GRID_city+clubs.png",
-  "https://privana-website-images.s3.amazonaws.com/GRID_arts+and+culture+clubs+V2.png",
-  "https://privana-website-images.s3.amazonaws.com/GRID_beach+clubs+V2.png",
-];
-
-const categories = [
-  [
-    "Sporting & Lifestyle Clubs",
-    "Golf, racquet, wellness and multi-activity clubs.",
-  ],
-  ["City Clubs", "Private business, dining and members’ clubs."],
-  [
-    "Arts & Culture Clubs",
-    "Creative, cultural and membership-led institutions.",
-  ],
-  ["Beach & Leisure Clubs", "Coastal, leisure and resort-style private clubs."],
-];
-
-test("editorial image break follows the club section with exact accessible copy", () => {
-  const clubSectionIndex = homepage.indexOf('id="solutions"');
-  const editorialBreakIndex = homepage.indexOf("<EditorialImageBreak />");
-  const finalCtaIndex = homepage.indexOf('id="demo"');
-
-  assert.ok(clubSectionIndex < editorialBreakIndex);
-  assert.ok(editorialBreakIndex < finalCtaIndex);
-  assert.match(homepage, /id="solutions"[\s\S]*?className="club-editorial-transition/);
-  assert.match(
-    marketingAssets,
-    /privana-website-images\.s3\.eu-north-1\.amazonaws\.com\/websection\.png/,
-  );
-  assert.match(
-    editorialImageBreak,
-    /import \{ EDITORIAL_IMAGE_BREAK_BACKGROUND \} from "\.\/marketing-assets"/,
-  );
-  assert.doesNotMatch(editorialImageBreak, /<link|rel="preload"/);
-  assert.match(
-    editorialImageBreak,
-    /<span className="editorial-line-1">[\s\S]*Deliver exceptional member experiences[\s\S]*<\/span>[\s\S]*<span className="editorial-line-2">with Privana<\/span>/,
-  );
-  assert.match(
-    editorialImageBreak,
-    /aria-labelledby="editorial-image-break-heading"/,
-  );
-  assert.match(editorialImageBreak, /editorial-image-break-top-transition/);
-  assert.match(editorialImageBreak, /editorial-image-break-bottom-transition/);
-  assert.equal(
-    (editorialImageBreak.match(/privana-website-images\.s3/g) ?? []).length,
-    0,
-  );
-
-  const imageBreakStyles =
-    globals.match(/\.editorial-image-break \{[\s\S]*?\n\}/)?.[0] ?? "";
-  const imageBreakShadeStyles =
-    globals.match(/\.editorial-image-break-shade \{[\s\S]*?\n\}/)?.[0] ?? "";
-  const imageBreakHeadingStyles =
-    globals.match(/\.editorial-image-break-heading \{[\s\S]*?\n\}/)?.[0] ?? "";
-  const imageBreakSpanStyles =
-    globals.match(/\.editorial-image-break-heading span \{[\s\S]*?\n\}/)?.[0] ??
-    "";
-
-  assert.match(imageBreakStyles, /min-height: 100svh;/);
-  assert.match(imageBreakStyles, /min-height: 100dvh;/);
-  assert.match(imageBreakStyles, /background-position: center;/);
-  assert.match(imageBreakStyles, /background-size: cover;/);
-  assert.match(imageBreakShadeStyles, /radial-gradient\(ellipse 82% 76% at 0% 100%/);
-  assert.match(imageBreakShadeStyles, /rgba\(18, 9, 6, 0\.82\)/);
-  assert.match(
-    imageBreakHeadingStyles,
-    /bottom: clamp\(4\.5rem, 10vh, 7rem\);/,
-  );
-  assert.match(imageBreakHeadingStyles, /font-weight: 600;/);
-  assert.match(
-    imageBreakHeadingStyles,
-    /font-size: clamp\(2rem, 3\.8vw, 4rem\);/,
-  );
-  assert.match(imageBreakHeadingStyles, /max-width: min\(90vw, 24ch\);/);
-  assert.match(globals, /\.editorial-image-break-top-transition[\s\S]*?height: clamp\(5rem, 12vh, 9rem\);/);
-  assert.match(globals, /\.editorial-image-break-bottom-transition[\s\S]*?rgba\(0, 0, 0, 0\.82\)[\s\S]*?#000 100%/);
-  assert.doesNotMatch(imageBreakSpanStyles, /white-space:\s*nowrap/);
-  assert.doesNotMatch(imageBreakHeadingStyles, /white-space:\s*nowrap/);
-  assert.match(
-    globals,
-    /@media \(min-width: 1024px\) \{[\s\S]*?\.editorial-line-1 \{[\s\S]*?white-space: nowrap;/,
-  );
-});
-
-test("obsolete marketing sections stay removed and the final CTA follows the editorial break", () => {
-  const editorialBreakIndex = homepage.indexOf("<EditorialImageBreak />");
-  const finalCtaIndex = homepage.indexOf('id="demo"');
-
-  for (const obsoleteCopy of [
-    "The Most Powerful Club Management Platform Ever Built.",
-    "All the tools.",
-    "None of the admin.",
-    "Platform Modules",
-    "Legacy systems become intelligent operations",
-    "Member Journeys, Booking Flows, and Revenue Operations",
-  ]) {
-    assert.doesNotMatch(homepage, new RegExp(obsoleteCopy.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
-  }
-
-  assert.ok(editorialBreakIndex >= 0);
-  assert.ok(finalCtaIndex > editorialBreakIndex);
-  assert.match(homepage, /Your Club Deserves Better Software\./);
-  assert.doesNotMatch(homepage, /id="(?:product-showcase|intelligence|platform|comparison|experience-preview)"/);
-});
-
-test("admin-time card copy uses the requested two-line copy", () => {
-  assert.match(homepage, /Assisted member communications\./);
-  assert.match(homepage, /<br \/>/);
-  assert.match(homepage, /Automated workflows\./);
-});
-
-test("four category cards render with complete visible titles and descriptions", () => {
-  assert.match(cards, /segments\.map/);
-  assert.match(cards, /club-expanding-card/);
-  assert.match(cards, /club-card-content/);
-  assert.match(cards, /club-card-title">\{segment\.title\}/);
-  assert.match(cards, /club-card-copy">[\s\S]*\{segment\.supportingCopy\}/);
-  for (const [title, copy] of categories) {
-    assert.match(
-      homepage,
-      new RegExp(title.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")),
-    );
-    assert.match(
-      homepage,
-      new RegExp(copy.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")),
-    );
-  }
-  assert.doesNotMatch(
-    globals,
-    /text-overflow:\s*ellipsis|line-clamp|overflow:\s*hidden[\s\S]{0,80}\.club-card-title/,
-  );
-});
-
-test("image reveal keeps exact current URLs and uses opacity instead of a flip", () => {
-  for (const url of imageUrls)
-    assert.match(
-      homepage,
-      new RegExp(url.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")),
-    );
-  assert.match(cards, /club-card-image-layer/);
-  assert.match(cards, /club-card-readability-gradient/);
-  assert.match(cards, /is-image-active/);
-  assert.match(
-    globals,
-    /\.club-card-image-layer \{[\s\S]*opacity: 0;[\s\S]*transition: opacity 560ms/,
-  );
-  assert.match(
-    globals,
-    /\.club-expanding-card\.is-image-active \.club-card-image-layer,[\s\S]*opacity: 1;/,
-  );
-  assert.doesNotMatch(
-    cards,
-    /club-card-back|club-card-face|rotateY|preserve-3d|backface-visibility|--club-flip-half-delay/,
-  );
-});
-
 test("signature emphasis words use inline scale-only primary typography", () => {
   assert.match(
     homepage,
@@ -211,22 +42,6 @@ test("signature emphasis words use inline scale-only primary typography", () => 
   assert.doesNotMatch(signatureBlock, /rotate\(|translateY|margin-inline|margin-left|margin-right|font-family: var/);
   assert.doesNotMatch(homepage, /<em>Exceptional<\/em>|className="[^"]*\bitalic\b[^"]*"[^>]*>Exceptional/);
   assert.doesNotMatch(cards, /<em>Exclusively<\/em>|className="[^"]*\bitalic\b[^"]*"[^>]*>Exclusively/);
-});
-
-test("homepage keeps the required club section heading and existing section background", () => {
-  assert.match(
-    cards,
-    /Tailored <span className="signature-emphasis">Exclusively<\/span> for Your Club/,
-  );
-  assert.match(homepage, /id="solutions"/);
-  assert.match(
-    homepage,
-    /radial-gradient\(circle_at_15%_15%,rgba\(98,213,206,0\.18\),transparent_42%\)/,
-  );
-  assert.doesNotMatch(
-    cards,
-    /rounded-\[34px\]|border border-white\/15|shadow-\[0_32px_80px/,
-  );
 });
 
 test("old overlap and flip mechanics are absent", () => {
@@ -352,21 +167,6 @@ test("reduced-motion behaviour remains supported", () => {
   );
 });
 
-test("homepage intro has scroll reveal structure without changing final desktop layout classes", () => {
-  assert.match(homepage, /<HomepageIntroReveal heroFontClassName=\{heroFont\.className\} \/>/);
-  assert.match(homepageIntro, /id="about"/);
-  assert.match(homepageIntro, /className=\{`homepage-intro-reveal bg-\[#fbfafe\] \$\{heroFontClassName\}`\}/);
-  assert.match(homepageIntro, /className="homepage-intro-sticky section-pad"/);
-  assert.match(homepageIntro, /homepage-intro-layout container-shell grid items-center gap-12 lg:grid-cols-\[1\.3fr_1fr\] lg:gap-20/);
-  assert.match(homepageIntro, /homepage-intro-brand text-\[#af8bda\]">Privana/);
-  assert.match(homepageIntro, /homepage-intro-fragment">is the/);
-  assert.match(homepageIntro, /homepage-intro-line-2">world leading, fully/);
-  assert.match(homepageIntro, /homepage-intro-line-3">[\s\S]*text-\[#5888d9\]">AI powered/);
-  assert.match(homepageIntro, /homepage-intro-line-4">Management/);
-  assert.match(homepageIntro, /homepage-intro-line-5">Software/);
-  assert.match(homepageIntro, /homepage-intro-copy max-w-xl justify-self-end text-pretty text-xl leading-relaxed text-\[#201a2d\]\/92/);
-});
-
 test("homepage intro removes the broken CSS scroll timeline mechanism", () => {
   assert.match(globals, /\.homepage-intro-reveal \{[\s\S]*overflow: clip;/);
   assert.doesNotMatch(globals, /view-timeline-name|view-timeline-axis|animation-timeline|animation-range/);
@@ -433,22 +233,6 @@ test("homepage intro cleanup, reduced-motion, and mobile variants avoid desktop 
   assert.match(globals, /@media \(prefers-reduced-motion: reduce\)[\s\S]*\.homepage-intro-sticky \{[\s\S]*position: static;[\s\S]*min-height: auto;/);
   assert.match(globals, /@media \(prefers-reduced-motion: reduce\)[\s\S]*\.homepage-intro-line,[\s\S]*\.homepage-intro-copy \{[\s\S]*opacity: 1 !important;[\s\S]*transform: none !important;[\s\S]*animation: none !important;/);
   assert.doesNotMatch(globals, /@media \(max-width: 1023px\)[\s\S]*translate3d\(clamp/);
-});
-
-test("assist demo flows directly into the authority value cards", () => {
-  const intro = homepage.indexOf("<HomepageIntroReveal");
-  const showcase = homepage.indexOf("<PrivanaFeatureShowcase />");
-  const assist = homepage.indexOf("<PrivanaAssistInteractiveDemo />");
-  const valueCards = homepage.indexOf('className="authority-value-transition-section"');
-  assert.ok(intro >= 0);
-  assert.ok(showcase > intro);
-  assert.ok(assist > showcase);
-  assert.ok(valueCards > assist);
-  assert.equal(homepage.includes('id="hero-showcase"'), false);
-  assert.equal(homepage.includes("Privana Command Dashboard"), false);
-  assert.equal(homepage.includes("Live Operations Pulse"), false);
-  assert.equal(homepage.includes("AI Concierge Queue"), false);
-  assert.match(homepage, /PrivanaAssistInteractiveDemo/);
 });
 
 const featureShowcase = readFileSync(
@@ -582,14 +366,6 @@ test("assist responses render complete briefing, three member cards, email asset
 });
 
 
-test("assist demo separates intro and experience stages", () => {
-  assert.match(assistDemo, /className="privana-assist-demo-intro container-shell"/);
-  assert.match(assistDemo, /className="privana-assist-demo-experience container-shell"/);
-  assert.ok(assistDemo.indexOf('privana-assist-demo-intro') < assistDemo.indexOf('privana-assist-demo-experience'));
-  assert.doesNotMatch(globals, /\.privana-assist-demo-section > \.container-shell \{[\s\S]*grid-template-rows: auto minmax\(0, 1fr\) auto/);
-  assert.doesNotMatch(globals, /max-height: calc\(100svh - var\(--site-header-height/);
-});
-
 test("assist demo uses stable desktop product-window sizing", () => {
   assert.match(globals, /@media \(min-width: 901px\)[\s\S]*\.assist-product-window \{[\s\S]*height: clamp\(34rem, 68svh, 42rem\);[\s\S]*min-height: 34rem;[\s\S]*max-height: 42rem;[\s\S]*display: grid;[\s\S]*grid-template-rows: auto auto minmax\(0, 1fr\) auto;/);
   assert.match(globals, /\.assist-product-window \{[\s\S]*width: min\(100%, 70rem\);/);
@@ -638,4 +414,18 @@ test("assist demo adds a one-time, desktop-only scroll pause that releases on co
   assert.match(assistDemo, /event\.preventDefault\(\)/);
   assert.match(assistDemo, /releasePause\(\)/);
   assert.match(assistDemo, /hasInteractedRef\.current = true/);
+});
+
+
+test("approved sections follow the hero and lead to the existing walkthrough", () => {
+  assert.match(homepage, /targetId="hero-showcase"[\s\S]*id="hero-showcase"[\s\S]*<PrivanaAssistInteractiveDemo \/>[\s\S]*<ClubDepartments \/>[\s\S]*<ClubFilms \/>[\s\S]*<ContactFormSection \/>/);
+  assert.match(homepage, /const demoLink = "#demo"/);
+  const form = readFileSync(new URL("../components/contact-form-section.tsx", import.meta.url), "utf8");
+  assert.match(form, /id="demo" aria-labelledby="private-walkthrough"/);
+});
+
+test("Assist puts its existing demo and presets beside the approved introduction", () => {
+  assert.match(assistDemo, /styles.assistFeature[\s\S]*Privana <span>Assist.<\/span>[\s\S]*assist-product-window[\s\S]*assist-composer-row[\s\S]*assist-prompt-area/);
+  assert.match(assistDemo, /aria-controls="assist-history"/);
+  assert.match(assistDemo, /setHistory\(\(previous\) => \[\.\.\.previous, scenario\]\)/);
 });
