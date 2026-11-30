@@ -418,7 +418,7 @@ test("assist demo adds a one-time, desktop-only scroll pause that releases on co
 
 
 test("approved sections follow the hero and lead to the existing walkthrough", () => {
-  assert.match(homepage, /targetId="hero-showcase"[\s\S]*id="hero-showcase"[\s\S]*<PrivanaAssistInteractiveDemo \/>[\s\S]*<ClubDepartments \/>[\s\S]*<ClubFilms \/>[\s\S]*<ContactFormSection \/>/);
+  assert.match(homepage, /targetId="hero-showcase"[\s\S]*id="hero-showcase"[\s\S]*<WhatIsPrivana \/>[\s\S]*<PrivanaAssistInteractiveDemo \/>[\s\S]*<ClubDepartments \/>[\s\S]*<ClubFilms \/>[\s\S]*<ContactFormSection \/>/);
   assert.match(homepage, /const demoLink = "#demo"/);
   const form = readFileSync(new URL("../components/contact-form-section.tsx", import.meta.url), "utf8");
   assert.match(form, /id="demo" aria-labelledby="private-walkthrough"/);

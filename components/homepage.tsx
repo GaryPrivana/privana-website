@@ -6,6 +6,7 @@ import { HeroScrollPrompt } from "./hero-scroll-prompt";
 import { HomepageHeader } from "./homepage-header";
 import { PrivanaLogo } from "./privana-logo";
 import { PrivanaAssistInteractiveDemo } from "./privana-assist-interactive-demo";
+import { WhatIsPrivana } from "./what-is-privana";
 import { navItems } from "./site-data";
 
 import { ClubDepartments, ClubFilms } from "./marketing-sections";
@@ -77,6 +78,7 @@ export function Homepage() {
         </section>
 
         <div id="hero-showcase" className={`${styles.marketing} ${marketingFont.className}`}>
+          <WhatIsPrivana />
           <PrivanaAssistInteractiveDemo />
           <ClubDepartments />
           <ClubFilms />

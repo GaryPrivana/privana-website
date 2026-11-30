@@ -1,0 +1,73 @@
+.section {
+  background: #f8f6f2;
+}
+
+.layout {
+  width: min(92%, 82rem);
+  margin-inline: auto;
+  padding-block: clamp(2rem, 4vw, 4rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  grid-template-areas: "model copy";
+  align-items: center;
+  gap: clamp(2rem, 5vw, 5rem);
+}
+
+.copy { grid-area: copy; }
+
+.section .copy h2 {
+  margin: 0 0 1.25rem;
+  font-size: clamp(2.6rem, 4.5vw, 4.75rem);
+  text-wrap: balance;
+}
+
+.copy p {
+  max-width: 42ch;
+  margin: 0;
+  color: #454148;
+  font-size: clamp(1.05rem, 1.5vw, 1.375rem);
+  line-height: 1.55;
+}
+
+.copy p + p { margin-top: 1rem; }
+.copy strong { font-weight: 700; color: var(--purple); }
+.model { grid-area: model; position: relative; }
+.model img {
+  display: block;
+  width: 100%;
+  height: auto;
+  mask-image: linear-gradient(90deg, transparent, #000 2%, #000 98%, transparent),
+    linear-gradient(transparent, #000 3%, #000 97%, transparent);
+  mask-composite: intersect;
+}
+.model svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+.light {
+  fill: none;
+  stroke: #fff4ff;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-dasharray: 6 110;
+  opacity: 0;
+  filter: drop-shadow(0 0 2px #b166ff) drop-shadow(0 0 4px #8b42ff);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .arrived .light { animation: travel 3s ease-in-out both; }
+}
+
+@keyframes travel {
+  0% { opacity: 0; stroke-dashoffset: 6; }
+  12%, 88% { opacity: 1; }
+  100% { opacity: 0; stroke-dashoffset: -100; }
+}
+
+@media (max-width: 760px) {
+  .layout {
+    width: min(calc(100% - 2.5rem), 36rem);
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "copy" "model";
+    gap: 1.25rem;
+    padding-block: 3rem 1.5rem;
+  }
+}
