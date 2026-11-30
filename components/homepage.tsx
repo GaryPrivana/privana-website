@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import localFont from "next/font/local";
 import { Manrope } from "next/font/google";
@@ -7,6 +6,7 @@ import { HeroScrollPrompt } from "./hero-scroll-prompt";
 import { HomepageHeader } from "./homepage-header";
 import { PrivanaLogo } from "./privana-logo";
 import { PrivanaAssistInteractiveDemo } from "./privana-assist-interactive-demo";
+import { navItems } from "./site-data";
 
 import { ClubDepartments, ClubFilms } from "./marketing-sections";
 import styles from "./marketing-sections.module.css";
@@ -14,6 +14,7 @@ import mobile from "./homepage-mobile.module.css";
 
 const marketingFont = localFont({ src: "./marketing-manrope.woff2", weight: "400 800", display: "swap" });
 const demoLink = "#demo";
+const footerLinks = [...navItems, { label: "Book a demo", href: demoLink }];
 const heroFont = Manrope({
   subsets: ["latin"],
   weight: ["500", "600", "700"],
@@ -84,110 +85,32 @@ export function Homepage() {
 
       <ContactFormSection />
 
-      <footer id="contact" className="bg-black pb-20 pt-16 text-white">
-        <div className="container-shell grid gap-12 border-t border-white/10 pt-10 sm:grid-cols-2 lg:grid-cols-[minmax(0,1.55fr)_repeat(4,minmax(0,1fr))] lg:gap-x-14">
-          <div className="max-w-[420px] text-left justify-self-start">
-            <div className="relative h-[5.5rem] w-[800px] max-w-full">
-              <Image
-                src="https://privana-website-images.s3.amazonaws.com/Privana%20Logo%20-%20White%20Text%20%28Transparent%20BG%29.png"
-                alt="Privana"
-                fill
-                sizes="420px"
-                className="object-contain object-left"
-              />
-            </div>
-            <p className="mt-5 max-w-[34ch] text-sm leading-relaxed text-white/55">
-              Premium operations infrastructure for modern member-led clubs.
-            </p>
-          </div>
-          <FooterColumn
-            title="Information"
-            links={[
-              { label: "Club Operations", href: "#solutions" },
-              { label: "CRM", href: "#solutions" },
-              { label: "Reservations", href: "#solutions" },
-              { label: "Membership", href: "#solutions" },
-              { label: "Hotel", href: "#solutions" },
-              { label: "Inventory", href: "#solutions" },
-            ]}
-          />
-          <FooterColumn
-            title="Company"
-            links={[
-              { label: "About", href: "#privana-assist-demo" },
-              { label: "Team", href: "#privana-assist-demo" },
-              { label: "Careers", href: "#contact" },
-              { label: "Partners", href: "#contact" },
-            ]}
-          />
-          <FooterColumn
-            title="Accreditations"
-            links={[
-              { label: "GDPR Compliant", href: "#contact" },
-              { label: "SOC 2 Ready", href: "#contact" },
-              { label: "ISO 27001", href: "#contact" },
-            ]}
-          />
-          <div>
-            <h4 className="mb-4 text-xs uppercase tracking-[0.18em] text-white/55">
-              Follow Us
-            </h4>
-            <ul className="space-y-2.5">
-              <li>
-                <a
-                  href="https://www.linkedin.com/company/privana"
-                  className="text-sm text-white/68 transition hover:text-white"
-                >
-                  LinkedIn
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://x.com/privana"
-                  className="text-sm text-white/68 transition hover:text-white"
-                >
-                  X
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://www.instagram.com/privana"
-                  className="text-sm text-white/68 transition hover:text-white"
-                >
-                  Instagram
-                </a>
-              </li>
+      <footer id="contact" className="relative -mt-4 border-t border-white/10 bg-black py-4 text-white sm:py-6">
+        <div className="container-shell grid gap-y-2 md:grid-cols-[1fr_auto] md:gap-x-6">
+          <Link
+            href="#top"
+            aria-label="Privana — back to top"
+            className="block h-11 w-36 justify-self-start rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
+          >
+            <PrivanaLogo variant="white" sizes="144px" className="[&_img]:object-cover" />
+          </Link>
+          <nav aria-label="Footer">
+            <ul className="flex flex-wrap gap-x-4 sm:gap-x-6">
+              {footerLinks.map(({ label, href }) => (
+                <li key={href}>
+                  <Link
+                    href={href}
+                    className="inline-flex min-h-11 items-center rounded-sm text-sm text-white/75 transition hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
+                  >
+                    {label}
+                  </Link>
+                </li>
+              ))}
             </ul>
-          </div>
+          </nav>
+          <p className="text-xs text-white/55">© {new Date().getFullYear()} Privana</p>
         </div>
       </footer>
     </>
-  );
-}
-
-type FooterColumnProps = {
-  title: string;
-  links: { label: string; href: string }[];
-};
-
-function FooterColumn({ title, links }: FooterColumnProps) {
-  return (
-    <div>
-      <h4 className="mb-4 text-xs uppercase tracking-[0.18em] text-white/55">
-        {title}
-      </h4>
-      <ul className="space-y-2.5">
-        {links.map((link) => (
-          <li key={link.label}>
-            <Link
-              href={link.href}
-              className="text-sm text-white/68 transition hover:text-white"
-            >
-              {link.label}
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </div>
   );
 }
